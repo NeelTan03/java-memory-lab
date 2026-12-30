@@ -19,6 +19,17 @@ public class Main {
                     ctx.json(Map.of("message", "Hello, " + name + "!"));
                 }
             });
+            config.routes.get("/api/tokens", ctx -> {
+    String code = ctx.queryParam("code");
+    if (code == null) {
+        code = "";
+    }
+    try {
+        ctx.json(Lexer.read(code));
+    } catch (IllegalArgumentException e) {
+        ctx.status(400).json(Map.of("error", e.getMessage()));
+    }
+});
 
         });
         app.start(7070);

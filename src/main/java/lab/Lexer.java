@@ -1,0 +1,45 @@
+package lab;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Lexer {
+
+    public static List<Token> read(String code) {
+        List<Token> tokens = new ArrayList<>();
+        int i = 0;
+
+        while (i < code.length()) {
+            char c = code.charAt(i);
+            int start = i;
+
+            if (Character.isWhitespace(c)) {
+                i++;                                    // skip spaces
+
+            } else if (Character.isLetter(c)) {         // Dog, a, name
+                while (i < code.length() && Character.isLetterOrDigit(code.charAt(i))) {
+                    i++;
+                }
+                tokens.add(new Token(Token.Type.WORD, code.substring(start, i)));
+
+            // YOUR TURN: add the number rule here
+
+            } else if (c == '"') {                      // "Rex"
+                int end = code.indexOf('"', i + 1);
+                if (end == -1) {
+                    throw new IllegalArgumentException("This text is missing its closing \"");
+                }
+                tokens.add(new Token(Token.Type.STRING, code.substring(i + 1, end)));
+                i = end + 1;
+
+            } else if ("=;.()".indexOf(c) != -1) {      // = ; . ( )
+                tokens.add(new Token(Token.Type.SYMBOL, String.valueOf(c)));
+                i++;
+
+            } else {
+                throw new IllegalArgumentException("I don't understand: " + c);
+            }
+        }
+        return tokens;
+    }
+}
