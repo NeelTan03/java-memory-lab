@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Java Memory Lab</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <h1><a href="/">Java Memory Lab</a></h1>
+        <nav id="levels" aria-label="Levels"></nav>
+    </header>
+
+    <main>
+        <section>
+            <h2 id="title"></h2>
+            <p id="task"></p>
+
+            <div id="log" aria-live="polite"></div>
+            <form id="form">
+                <input id="input" aria-label="Java code" placeholder="Type a line of Java" autocomplete="off"
+                    autocapitalize="off" spellcheck="false">
+                <button>Run</button>
+            </form>
+
+            <div class="buttons">
+                <button id="hint">Hint</button>
+                <button id="undo">Undo</button>
+                <button id="reset">Reset</button>
+            </div>
+        </section>
+
+        <section id="board">
+            <svg id="drawing" role="img" aria-label="Drawing of memory"></svg>
+            <div id="result"></div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
