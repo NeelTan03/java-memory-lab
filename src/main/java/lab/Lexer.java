@@ -14,17 +14,22 @@ public class Lexer {
             int start = i;
 
             if (Character.isWhitespace(c)) {
-                i++;                                    // skip spaces
+                i++;                                    
 
-            } else if (Character.isLetter(c)) {         // Dog, a, name
+            } else if (Character.isLetter(c)) {         
                 while (i < code.length() && Character.isLetterOrDigit(code.charAt(i))) {
                     i++;
                 }
                 tokens.add(new Token(Token.Type.WORD, code.substring(start, i)));
 
-            // YOUR TURN: add the number rule here
+            
+            } else if (Character.isDigit(c)) {
+                while (i < code.length() && Character.isDigit(code.charAt(i))) {
+                    i++;
+                }
+                tokens.add(new Token(Token.Type.NUMBER, code.substring(start, i)));
 
-            } else if (c == '"') {                      // "Rex"
+            } else if (c == '"') {                      
                 int end = code.indexOf('"', i + 1);
                 if (end == -1) {
                     throw new IllegalArgumentException("This text is missing its closing \"");
@@ -32,7 +37,7 @@ public class Lexer {
                 tokens.add(new Token(Token.Type.STRING, code.substring(i + 1, end)));
                 i = end + 1;
 
-            } else if ("=;.()".indexOf(c) != -1) {      // = ; . ( )
+            } else if ("=;.()".indexOf(c) != -1) {      
                 tokens.add(new Token(Token.Type.SYMBOL, String.valueOf(c)));
                 i++;
 
