@@ -36,7 +36,7 @@ public class Interpreter {
                 throw new IllegalArgumentException("I only know int, String and Dog, not " + type);
             }
             if (memory.variables.containsKey(name)) {
-                throw new IllegalArgumentException(name + " already exists");
+                throw new IllegalArgumentException(name + " already exists. Click Undo to remove your last line, or Reset to start again.");
             }
             memory.variables.put(name, valueOf(type, line.subList(3, line.size())));
 

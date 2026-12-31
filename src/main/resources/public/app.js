@@ -3,13 +3,13 @@ const levels = [
     {
         title: "Level 1: Your first variable",
         task: "Make an int called age that holds 5.",
-        hint: "int age = 5;",
+        hint: "Try using int;",
         solved: (memory) => memory.variables.age?.value === "5",
     },
     {
         title: "Level 2: Your first object",
         task: "Make a Dog variable called a, holding a new Dog named Rex.",
-        hint: 'Dog a = new Dog("Rex");',
+        hint: 'Try using the word new;',
         solved: (memory) => memory.dogs[memory.variables.a?.pointsTo] === "Rex",
     },
     {

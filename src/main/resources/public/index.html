@@ -12,6 +12,7 @@
     <header>
         <h1><a href="/">Java Memory Lab</a></h1>
         <a class="button" href="/lab.html">Open the lab</a>
+        <button id="openMenu">☰ Menu</button>
     </header>
 
     <main class="outline">
@@ -21,11 +22,18 @@
                 type.</p>
             <div id="topics"></div>
         </div>
-        <aside>
-            <h2>Menu</h2>
-            <nav id="menu" aria-label="Topics"></nav>
-        </aside>
     </main>
+
+    <dialog id="panel" aria-label="Topics menu">
+        <div class="inside">
+            <div class="top">
+                <h2>Topics</h2>
+                <button id="closeMenu">✕ Close</button>
+            </div>
+            <nav id="menu" aria-label="Topics"></nav>
+            <a class="lab" href="/lab.html">Open the lab</a>
+        </div>
+    </dialog>
 
     <script src="/topics.js"></script>
 </body>

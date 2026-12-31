@@ -339,8 +339,182 @@ aside {
         padding: 12px;
     }
 
-    aside {
-        position: static;
-        order: -1;
+    .outline {
+        grid-template-columns: 1fr;
+        max-width: 900px;
+    }
+
+    #openMenu {
+        margin-left: auto;
+        font-weight: bold;
+    }
+
+    #panel {
+        width: 340px;
+        max-width: 85vw;
+        height: 100vh;
+        max-height: none;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 0;
+        background: var(--terminal);
+        color: #eee;
+        animation: slide 0.2s ease-out;
+    }
+
+    #panel::backdrop {
+        background: rgb(0 0 0 / 0.4);
+    }
+
+    @keyframes slide {
+        from {
+            transform: translateX(100%);
+        }
+    }
+
+    .inside {
+        min-height: 100%;
+        padding: 12px 16px;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .top h2 {
+        padding: 0 12px;
+    }
+
+    #menu {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    #panel a {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 4px;
+        color: #eee;
+        text-decoration: none;
+    }
+
+    #panel a:hover {
+        background: #444;
+    }
+
+    #menu span {
+        color: var(--teal);
+    }
+
+    #panel .lab {
+        margin-top: 14px;
+        border-top: 1px solid #444;
+        color: var(--green-light);
+    }
+
+    @media (max-width: 760px) {
+        .outline {
+            padding: 12px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #panel {
+            animation: none;
+        }
+    }
+}
+
+.outline {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+}
+
+#openMenu {
+    margin-left: auto;
+    font-weight: bold;
+}
+
+#panel {
+    width: 340px;
+    max-width: 85vw;
+    height: 100vh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: var(--terminal);
+    color: #eee;
+    animation: slide 0.2s ease-out;
+}
+
+#panel::backdrop {
+    background: rgb(0 0 0 / 0.4);
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+.inside {
+    min-height: 100%;
+    padding: 12px 16px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.top h2 {
+    padding: 0 12px;
+}
+
+#menu {
+    flex-direction: column;
+    gap: 2px;
+}
+
+#panel a {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: none;
+    color: #eee;
+    text-decoration: none;
+}
+
+#panel a:hover {
+    background: #444;
+}
+
+#menu span {
+    color: var(--teal);
+}
+
+#panel .lab {
+    margin-top: 14px;
+    border-top: 1px solid #444;
+    color: var(--green-light);
+}
+
+@media (max-width: 760px) {
+    .outline {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #panel {
+        animation: none;
     }
 }

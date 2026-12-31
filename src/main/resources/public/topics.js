@@ -1,3 +1,46 @@
+const w3 = {
+    "Output": "java/java_output.asp",
+    "Comments": "java/java_comments.asp",
+    "Variables": "java/java_variables.asp",
+    "Data types": "java/java_data_types.asp",
+    "Operators": "java/java_operators.asp",
+    "Casting": "java/java_type_casting.asp",
+    "Strings": "java/java_strings.asp",
+    "User input": "java/java_user_input.asp",
+    "If and else": "java/java_conditions.asp",
+    "Switch": "java/java_switch.asp",
+    "While loops": "java/java_while_loop.asp",
+    "For loops": "java/java_for_loop.asp",
+    "Arrays": "java/java_arrays.asp",
+    "2D arrays": "java/java_arrays_multi.asp",
+    "Methods": "java/java_methods.asp",
+    "Parameters and return": "java/java_methods_return.asp",
+    "Overloading": "java/java_methods_overloading.asp",
+    "Scope": "java/java_scope.asp",
+    "Classes and objects": "java/java_classes.asp",
+    "Constructors": "java/java_constructors.asp",
+    "References": "java/java_classes.asp",
+    "Static": "java/java_static.asp",
+    "Files": "java/java_files.asp",
+    "Encapsulation": "java/java_encapsulation.asp",
+    "Inheritance": "java/java_inheritance.asp",
+    "Overriding": "java/java_annotations.asp",
+    "Polymorphism": "java/java_polymorphism.asp",
+    "Abstract classes": "java/java_abstract.asp",
+    "Interfaces": "java/java_interface.asp",
+    "Exceptions": "java/java_try_catch.asp",
+    "Generics": "java/java_generics.asp",
+    "ArrayList": "java/java_arraylist.asp",
+    "Linked lists": "java/java_linkedlist.asp",
+    "Stacks": "dsa/dsa_data_stacks.php",
+    "Queues": "dsa/dsa_data_queues.php",
+    "Sets and maps": "java/java_hashmap.asp",
+    "Recursion": "java/java_recursion.asp",
+    "Searching": "dsa/dsa_algo_binarysearch.php",
+    "Sorting": "dsa/dsa_algo_bubblesort.php",
+    "Big O": "dsa/dsa_timecomplexity_theory.php",
+};
+
 const sections = [
     {
         name: "Syntax",
@@ -81,6 +124,14 @@ function makeTopic(topic) {
         link.href = `/lab.html?level=${topic.level}`;
         box.append(link);
     }
+    if (w3[topic.name]) {
+        const more = make("p", "If you want more information: ");
+        const site = make("a", topic.name + " on W3Schools");
+        site.href = "https://www.w3schools.com/" + w3[topic.name];
+        site.target = "_blank";
+        more.append(site);
+        box.append(more);
+    }
     return box;
 }
 
@@ -95,4 +146,13 @@ sections.forEach((section, index) => {
     link.href = `#${id}`;
     link.append(make("span", String(section.topics.length)));
     document.getElementById("menu").append(link);
+    const panel = document.getElementById("panel");
+
+    document.getElementById("openMenu").onclick = () => panel.showModal();
+    document.getElementById("closeMenu").onclick = () => panel.close();
+    document.getElementById("menu").onclick = () => panel.close();
+
+    panel.onclick = (event) => {
+        if (event.target === panel) panel.close();
+    };
 });
