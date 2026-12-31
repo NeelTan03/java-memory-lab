@@ -32,8 +32,8 @@ public class Interpreter {
         if (shape.startsWith("WORD WORD = ")) {             
             String type = line.get(0).text();
             String name = line.get(1).text();
-            if (!List.of("int", "String", "Dog").contains(type)) {
-                throw new IllegalArgumentException("I only know int, String and Dog, not " + type);
+            if (!List.of("int", "double", "String", "Dog").contains(type)) {
+                throw new IllegalArgumentException("I only know int, double, String and Dog, not " + type);
             }
             if (memory.variables.containsKey(name)) {
                 throw new IllegalArgumentException(name + " already exists. Click Undo to remove your last line, or Reset to start again.");
@@ -65,8 +65,12 @@ public class Interpreter {
     private Variable valueOf(String type, List<Token> right) {
         String shape = shapeOf(right);
 
-        if (type.equals("int") && shape.equals("NUMBER ")) {
+                if (type.equals("int") && shape.equals("NUMBER ") && !right.get(0).text().contains(".")) {
             return new Variable(type, right.get(0).text(), null);
+        }
+        if (type.equals("double") && shape.equals("NUMBER ")) {
+            double number = Double.parseDouble(right.get(0).text());
+            return new Variable(type, String.valueOf(number), null);
         }
         if (type.equals("String") && shape.equals("STRING ")) {
             return new Variable(type, right.get(0).text(), null);

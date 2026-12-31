@@ -24,7 +24,7 @@ public class Lexer {
 
             
             } else if (Character.isDigit(c)) {
-                while (i < code.length() && Character.isDigit(code.charAt(i))) {
+                    while (i < code.length() && (Character.isDigit(code.charAt(i)) || code.charAt(i) == '.')) {
                     i++;
                 }
                 tokens.add(new Token(Token.Type.NUMBER, code.substring(start, i)));
