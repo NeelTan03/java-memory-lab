@@ -18,7 +18,7 @@ mvn compile exec:java
 Open http://localhost:7070 in your browser. Keep the terminal open while you use the site.
 
 ## Built with
-- Backend: Java and Javalin (code about 40% me, 80% Claude)
+- Backend: Java and Javalin (code about 40% me, 60% Claude)
 - Frontend: JavaScript, HTML and CSS (code about 100% Claude)
 
 ## AI disclosure
