@@ -518,3 +518,7 @@ aside {
         animation: none;
     }
 }
+
+.outline>div {
+    min-width: 0;
+}

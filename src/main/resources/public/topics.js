@@ -108,6 +108,108 @@ const sections = [
             { name: "Big O", course: 143, about: "How the work grows as the data grows.", code: "// One loop over n items: O(n)\n// A loop inside a loop: O(n * n)" },
         ],
     },
+    {
+        name: "Projects",
+        topics: [
+            {
+                name: "1. Receipt maker", course: 142,
+                about: "Print a shop receipt. Uses output, variables, data types, operators, casting, strings and user input.",
+                code: "Item: Coffee\nPrice: 3.50\nHow many: 2\n\nCOFFEE x 2\nTax:   $0.70\nTotal: $7.70\nPoints earned: 7",
+                steps: [
+                    "Ask for the item name, the price and how many.",
+                    "Multiply the price by how many to get the subtotal.",
+                    "Work out 10% tax and add it to get the total.",
+                    "Cast the total to an int to get the points earned.",
+                    "Print the receipt with the item name in capitals.",
+                ],
+                hints: [
+                    "Use a double for money and an int for how many.",
+                    "Read the item name first, with nextLine().",
+                    "toUpperCase() turns a String into capitals.",
+                    'System.out.printf("$%.2f%n", total) prints two decimal places.',
+                ],
+            },
+            {
+                name: "2. Cinema seats", course: 142,
+                about: "Book seats in a small cinema. Uses if and else, switch, while loops, for loops, arrays and 2D arrays.",
+                code: "1 = show, 2 = book, 3 = cancel, 4 = quit\nChoice: 2\nRow: 0\nSeat: 1\nBooked!\n\nO X O O\nO O O O\nO O O O",
+                steps: [
+                    "Make a 2D array of booleans with 3 rows and 4 seats.",
+                    "Show the seats, with O for free and X for taken.",
+                    "Show a menu that repeats until the user quits.",
+                    "Book a seat, but only if it is free.",
+                    "Cancel a booking.",
+                    "Refuse a row or seat that does not exist.",
+                ],
+                hints: [
+                    "new boolean[3][4] starts with every seat set to false, so false can mean free.",
+                    "Printing a grid takes a for loop inside another for loop.",
+                    "Put the switch inside the while loop.",
+                    "Check that the row and seat are in range before you use them.",
+                ],
+            },
+            {
+                name: "3. Dog shelter", course: 142,
+                about: "Keep track of dogs waiting for a home. Uses methods, classes, constructors, references, null, static and files.",
+                code: "Added Rex. Dogs so far: 1\nAdded Max. Dogs so far: 2\nRex was adopted!\nStill waiting: Max\nSaved to dogs.txt",
+                steps: [
+                    "Write a Dog class with a name, an age and a constructor.",
+                    "Add a static int that counts every dog made.",
+                    "Keep the dogs in an array with 10 spaces.",
+                    "Write a method that adds a dog to the first empty space.",
+                    "Write a method that finds a dog by name and sets its space to null.",
+                    "Save the names of the waiting dogs to a file.",
+                ],
+                hints: [
+                    "An array of objects starts full of null, so null can mean an empty space.",
+                    "Check that a space is not null before you ask for its name.",
+                    "Compare names with equals(), not ==.",
+                    "PrintWriter can write to a file. Remember to close it.",
+                ],
+            },
+            {
+                name: "4. Bank accounts", course: 143,
+                about: "Build accounts that follow different rules. Uses encapsulation, inheritance, overriding, polymorphism, abstract classes, interfaces and exceptions.",
+                code: "Savings: $100.00\nChecking: $50.00\nTook $70.00 from Checking\nChecking: $-20.00\nTook $500.00 from Savings\nError: Not enough money",
+                steps: [
+                    "Write an abstract Account class with a private balance.",
+                    "Add deposit and getBalance, and an abstract withdraw method.",
+                    "Write SavingsAccount, which can never go below 0.",
+                    "Write CheckingAccount, which can go down to -100.",
+                    "Throw an exception when there is not enough money, and catch it in main.",
+                    "Add an interface called Printable and use it to print every account.",
+                ],
+                hints: [
+                    "A child class cannot use a private field, so give Account a protected method that changes the balance.",
+                    "Check the money before you change the balance.",
+                    "IllegalArgumentException works well here.",
+                    "An Account[] can hold both kinds of account.",
+                ],
+            },
+            {
+                name: "5. Library system", course: 143,
+                about: "The final project. It brings together everything from Syntax, Classes and methods, OOP and Data structures.",
+                code: "1 = search, 2 = borrow, 3 = return, 4 = undo, 5 = quit\nChoice: 2\nTitle: Dune\nYour name: Sam\nDune is taken. Sam is number 1 in line.\nChoice: 3\nTitle: Dune\nDune was returned. It now goes to Sam.",
+                steps: [
+                    "Write an abstract Item class, then Book and Movie classes that extend it.",
+                    "Load the items from a file into an ArrayList.",
+                    "Use a HashMap to find an item by its title.",
+                    "Show a menu to search, borrow, return and quit.",
+                    "Give each item a Queue of people waiting for it.",
+                    "Use a stack to undo the last borrow or return.",
+                    "Sort the items by title, then find one with a recursive binary search.",
+                    "Handle missing files and wrong titles without crashing.",
+                ],
+                hints: [
+                    "Build one step at a time, and run it after each one.",
+                    "Start with three items typed into your code, and add the file later.",
+                    "Book and Movie can have different loan lengths, which is a good use of overriding.",
+                    "For undo, push a short note of what happened, then pop it to reverse it.",
+                    "Your menu from Cinema seats will work here too.",
+                ],
+            },
+        ],
+    },
 ];
 
 function make(tag, text, className) {
@@ -123,6 +225,15 @@ function makeTopic(topic) {
     title.append(make("span", `TCSS ${topic.course}`, "course"));
     box.append(title, make("p", topic.about), make("pre", topic.code));
 
+    if (topic.steps) {
+        const steps = make("ol");
+        const hints = make("details");
+        const list = make("ul");
+        steps.append(...topic.steps.map((step) => make("li", step)));
+        list.append(...topic.hints.map((hint) => make("li", hint)));
+        hints.append(make("summary", "Need a hint?"), list);
+        box.append(make("p", "Use your own Java compiler to solve this, for example in VS Code. The lab can't run full projects."), make("p", "What to do:"), steps, hints);
+    }
     if (topic.level) {
         title.append(make("span", "Try it", "try"));
         const link = make("a", "Try it in the lab", "button");
@@ -151,13 +262,14 @@ sections.forEach((section, index) => {
     link.href = `#${id}`;
     link.append(make("span", String(section.topics.length)));
     document.getElementById("menu").append(link);
-    const panel = document.getElementById("panel");
-
-    document.getElementById("openMenu").onclick = () => panel.showModal();
-    document.getElementById("closeMenu").onclick = () => panel.close();
-    document.getElementById("menu").onclick = () => panel.close();
-
-    panel.onclick = (event) => {
-        if (event.target === panel) panel.close();
-    };
 });
+
+const panel = document.getElementById("panel");
+
+document.getElementById("openMenu").onclick = () => panel.showModal();
+document.getElementById("closeMenu").onclick = () => panel.close();
+document.getElementById("menu").onclick = () => panel.close();
+
+panel.onclick = (event) => {
+    if (event.target === panel) panel.close();
+};
