@@ -21,6 +21,45 @@ const levels = [
             return Boolean(a?.pointsTo) && a.pointsTo === b?.pointsTo && memory.dogs[a.pointsTo] === "Max";
         },
     },
+    {
+        title: "Level 4: Storing text",
+        task: 'Make a String called name that holds "Rex".',
+        hint: "It works like an int, but text goes inside double quotes.",
+        solved: (memory) => memory.variables.name?.type === "String" && memory.variables.name.value === "Rex",
+    },
+    {
+        title: "Level 5: Two separate dogs",
+        task: 'Make a new Dog called a named "Rex", then another new Dog called b named "Max".',
+        hint: "Every time you use the word new, you get a separate dog.",
+        solved: (memory) => {
+            const { a, b } = memory.variables;
+            return memory.dogs[a?.pointsTo] === "Rex" && memory.dogs[b?.pointsTo] === "Max" && a.pointsTo !== b.pointsTo;
+        },
+    },
+    {
+        title: "Level 6: Changing a value",
+        task: "Make an int called age that holds 5. Then change it to 6.",
+        hint: "The second line starts with age, not int, because age already exists.",
+        solved: (memory) => memory.variables.age?.value === "6" && /age\s*=\s*5/.test(lines.join(" ")),
+    },
+    {
+        title: "Level 7: Copying an int",
+        task: "Make an int x that holds 5. Make an int y that copies x. Then change x to 9, and watch y.",
+        hint: "To copy x, put x after the equals sign instead of a number.",
+        solved: (memory) => {
+            const { x, y } = memory.variables;
+            return x?.value === "9" && y?.value === "5" && /y\s*=\s*x/.test(lines.join(" "));
+        },
+    },
+    {
+        title: "Level 8: Pointing at nothing",
+        task: 'Make a new Dog called a named "Rex". Then make a point to nothing.',
+        hint: "The Java word for nothing is null.",
+        solved: (memory) => {
+            const { a } = memory.variables;
+            return a?.type === "Dog" && a.pointsTo === null && Object.values(memory.dogs).includes("Rex");
+        },
+    },
 ];
 
 let level = 0;
